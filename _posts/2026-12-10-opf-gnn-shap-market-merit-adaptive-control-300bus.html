@@ -11,9 +11,9 @@ Solving the AC Optimal Power Flow (AC-OPF) problem in large transmission network
 
 <p>
 Starting from a load-ramped base operating point and a merit-order DC-OPF market schedule, the method first selects voltage and reactive controls (generator voltage setpoints V<sub>g</sub>, transformer taps T, and shunt compensation Q<sub>sh</sub>) while keeping generator active powers P<sub>g</sub> frozen. Only if violations remain does it escalate, in a second stage, to the top-ranked generator active-power controls. Control ranking is driven by a unified, load-aware, physics-informed Graph Neural Network (GNN) surrogate combined with explainable AI (SHAP). The full details are available in the
-<a href="https://arxiv.org/abs/2612.14794" target="_blank">arXiv preprint</a>.
+<a href="https://arxiv.org/abs/2612.14794" target="_blank" style="color:blue">arXiv preprint</a>.
 This work builds on the core idea of selecting the most effective control variables for OPF, first introduced in our 2016
-<a href="https://arxiv.org/abs/1601.04150" target="_blank">base preprint</a> using sensitivity analysis within a particle swarm optimization algorithm.
+<a href="https://arxiv.org/abs/1601.04150" target="_blank" style="color:blue">base preprint</a> using sensitivity analysis within a particle swarm optimization algorithm.
 </p>
 
 <h2>Methodology Highlights</h2>
@@ -40,7 +40,7 @@ You can explore all results directly in the embedded dashboard below, including 
 </p>
 
 <p style="font-size:0.9em; color:#666; text-align:center;">
-  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank">
+  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank" style="color:blue">
     Open the interactive dashboard in a new tab
   </a>
 </p>
@@ -56,7 +56,7 @@ You can explore all results directly in the embedded dashboard below, including 
 </div>
 
 <p style="font-size:0.9em; color:#666; text-align:center;">
-  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank">
+  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank" style="color:blue">
     Open the interactive dashboard in a new tab
   </a>
 </p>
@@ -65,8 +65,8 @@ You can explore all results directly in the embedded dashboard below, including 
 
 <p>
 The full paper is available on arXiv:
-<a href="https://arxiv.org/abs/2612.14794" target="_blank">abstract page</a> |
-<a href="https://arxiv.org/html/2612.14794v1" target="_blank">HTML version</a>.
+<a href="https://arxiv.org/abs/2612.14794" target="_blank" style="color:blue">abstract page</a> |
+<a href="https://arxiv.org/html/2612.14794v1" target="_blank" style="color:blue">HTML version</a>.
 </p>
 
 <p>
@@ -74,14 +74,14 @@ If you use or build upon this work, please cite:
 </p>
 
 <p style="padding:12px 16px; border-left:4px solid #ccc; background:#f7f7f7;">
-M. Abuella, &ldquo;Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks,&rdquo; arXiv preprint <a href="https://arxiv.org/abs/2612.14794" target="_blank">arXiv:2612.14794</a>, 2026.
+M. Abuella, &ldquo;Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks,&rdquo; arXiv preprint <a href="https://arxiv.org/abs/2612.14794" target="_blank" style="color:blue">arXiv:2612.14794</a>, 2026.
 </p>
 
 <h2>Code &amp; Data Availability</h2>
 
 <p>
 The complete study pipeline (network setup, thermal ratings, market scheduling, Sobol sampling, GNN surrogate training, SHAP analysis, two-stage adaptive OPF, and dashboard generation) and the benchmark results are publicly available in the
-<a href="https://github.com/MohamedAbuella/opf-gnn-shap-market-merit-adaptive-control-300bus" target="_blank">GitHub Repository</a>.
+<a href="https://github.com/MohamedAbuella/opf-gnn-shap-market-merit-adaptive-control-300bus" target="_blank" style="color:blue">GitHub Repository</a>.
 </p>
 
 <p>
@@ -95,12 +95,12 @@ Explore the companion repositories in this research series:
 </p>
 
 <ol>
-  <li><a href="https://github.com/MohamedAbuella/opf-control-variable-selection" target="_blank">Classical Sensitivity + PSO (IEEE 30-Bus)</a> <em>(<a href="https://arxiv.org/abs/1601.04150" target="_blank">base preprint, 2016</a>)</em></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-shap-control-selection" target="_blank">Tree-SHAP Control Selection (IEEE 30-Bus)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-shap-control-selection-gb" target="_blank">Tree-SHAP Control Selection (GB System)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-tree-shap-control-selection-118bus/blob/main/README.md" target="_blank">Tree-SHAP Control Selection (IEEE 118-Bus)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-control-selection-118bus" target="_blank">GNN-SHAP Control Selection (IEEE 118-Bus)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-adaptive-control-selection-118bus" target="_blank">Adaptive GNN-SHAP Control Selection (IEEE 118-Bus)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-adaptive-control-selection-300bus" target="_blank">Adaptive GNN-SHAP Control Selection (IEEE 300-Bus)</a></li>
-  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-market-merit-adaptive-control-300bus/blob/main/README.md" target="_blank">Market-Merit-Preserving Adaptive Control Selection (IEEE 300-Bus)</a> <em>(this work)</em></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-control-variable-selection" target="_blank" style="color:blue">Classical Sensitivity + PSO (IEEE 30-Bus)</a> <em>(<a href="https://arxiv.org/abs/1601.04150" target="_blank" style="color:blue">base preprint, 2016</a>)</em></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-shap-control-selection" target="_blank" style="color:blue">Tree-SHAP Control Selection (IEEE 30-Bus)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-shap-control-selection-gb" target="_blank" style="color:blue">Tree-SHAP Control Selection (GB System)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-tree-shap-control-selection-118bus/blob/main/README.md" target="_blank" style="color:blue">Tree-SHAP Control Selection (IEEE 118-Bus)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-control-selection-118bus" target="_blank" style="color:blue">GNN-SHAP Control Selection (IEEE 118-Bus)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-adaptive-control-selection-118bus" target="_blank" style="color:blue">Adaptive GNN-SHAP Control Selection (IEEE 118-Bus)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-adaptive-control-selection-300bus" target="_blank" style="color:blue">Adaptive GNN-SHAP Control Selection (IEEE 300-Bus)</a></li>
+  <li><a href="https://github.com/MohamedAbuella/opf-gnn-shap-market-merit-adaptive-control-300bus/blob/main/README.md" target="_blank" style="color:blue">Market-Merit-Preserving Adaptive Control Selection (IEEE 300-Bus)</a> <em>(this work)</em></li>
 </ol>
