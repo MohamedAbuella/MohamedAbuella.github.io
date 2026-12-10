@@ -1,0 +1,96 @@
+---
+title: "Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks"
+created_at: 2026-12-10 00:00:00 EST
+author: Mohamed Abuella
+layout: post
+---
+
+<p>
+I am pleased to share that this research project is now available as an arXiv preprint:
+<a href="https://arxiv.org/abs/2612.14794" target="_blank"><strong>arXiv:2612.14794</strong></a>
+(<a href="https://arxiv.org/html/2612.14794v1" target="_blank">HTML version</a>).
+</p>
+
+<p>
+Solving the AC Optimal Power Flow (AC-OPF) problem in large transmission networks is computationally demanding because of the high number of control variables and the nonlinear couplings of power flow. In practice, operators also need corrective actions that respect the wholesale market dispatch rather than reshuffling generator outputs arbitrarily. This project introduces a <strong>two-stage, market-merit-preserving adaptive control-selection pipeline</strong>, demonstrated on the MATPOWER <strong>IEEE 300-bus</strong> transmission system via <code>pandapower</code>.
+</p>
+
+<p>
+Starting from a load-ramped base operating point and a merit-order DC-OPF market schedule, the method first selects voltage and reactive controls (generator voltage setpoints V<sub>g</sub>, transformer taps T, and shunt compensation Q<sub>sh</sub>) while keeping generator active powers P<sub>g</sub> frozen. Only if violations remain does it escalate, in a second stage, to the top-ranked generator active-power controls. Control ranking is driven by a unified, load-aware, physics-informed Graph Neural Network (GNN) surrogate combined with explainable AI (SHAP).
+</p>
+
+<h2>Methodology Highlights</h2>
+<ul>
+  <li><strong>Market-Merit Preservation:</strong> Stage 1 resolves violations using only V<sub>g</sub>, T, and Q<sub>sh</sub>, keeping the market dispatch intact; Stage 2 activates selected P<sub>g</sub> controls only when voltage and reactive controls are exhausted, with thermal-aware acceptance guarding and soft rescue.</li>
+  <li><strong>Physics-Informed GNN Surrogate:</strong> A load-aware GNN with impedance-weighted graph propagation, asymmetric HV/LV transformer edge updates, analytical physics residuals, dense bus-voltage supervision, and node-level auxiliary violation heads (voltage, generator reactive power, and thermal) predicts the violation index and generation cost.</li>
+  <li><strong>Robust Training Data:</strong> Sobol quasi-Monte Carlo samples across 1.0&times;, 1.1&times;, and 1.2&times; load levels, with continuous load perturbations and convergence-robust shrink-and-retry sampling.</li>
+  <li><strong>Explainable Control Selection:</strong> Controls are ranked using surrogate gradients and SHAP attributions, so the most effective controls are identified without running finite-difference AC power flows for every candidate at every round.</li>
+</ul>
+
+<h2>Compared Selection Modes</h2>
+<ul>
+  <li><strong>AC Sensitivity (baseline):</strong> Finite-difference AC power-flow sensitivities of active node-level violations, or of cost once feasible.</li>
+  <li><strong>GNN-Grad:</strong> Autograd sensitivities of the GNN&rsquo;s node-level violation outputs (or cost surrogate), averaged over local perturbations.</li>
+  <li><strong>GNN-SHAP:</strong> Local Expected Gradients (SHAP <code>GradientExplainer</code>) attributions at the current operating point.</li>
+  <li><strong>Global GNN-SHAP:</strong> Global SHAP attributions computed once, with zero per-round scoring overhead.</li>
+  <li><strong>All controls:</strong> An equal power-flow-budget SLSQP optimization over all available controls, used as a reference.</li>
+</ul>
+
+<h2>Interactive Dashboard</h2>
+
+<p>
+You can explore all results directly in the embedded dashboard below, including violation relief trajectories, generation costs, runtime, surrogate accuracy, SHAP importance and beeswarm plots, bus voltage profiles, and round-by-round control selections across the three load levels:
+</p>
+
+<p style="font-size:0.9em; color:#666; text-align:center;">
+  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank">
+    Open the interactive dashboard in a new tab
+  </a>
+</p>
+
+<div style="width:100%; max-width:1200px; margin: 20px auto;">
+  <iframe
+    src="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/"
+    width="100%"
+    height="900"
+    style="border:1px solid #ccc; border-radius:10px; background:#fff;"
+    loading="lazy">
+  </iframe>
+</div>
+
+<p style="font-size:0.9em; color:#666; text-align:center;">
+  <a href="https://MohamedAbuella.github.io/opf-gnn-shap-market-merit-adaptive-control-300bus/" target="_blank">
+    Open the interactive dashboard in a new tab
+  </a>
+</p>
+
+<h2>Preprint</h2>
+
+<p>
+The full paper is available on arXiv:
+<a href="https://arxiv.org/abs/2612.14794" target="_blank">abstract page</a> |
+<a href="https://arxiv.org/html/2612.14794v1" target="_blank">HTML version</a>.
+</p>
+
+<p>
+If you use or build upon this work, please cite:
+</p>
+
+<p style="padding:12px 16px; border-left:4px solid #ccc; background:#f7f7f7;">
+M. Abuella, &ldquo;Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks,&rdquo; arXiv preprint <a href="https://arxiv.org/abs/2612.14794" target="_blank">arXiv:2612.14794</a>, 2026.
+</p>
+
+<h2>Code &amp; Data Availability</h2>
+
+<p>
+The complete study pipeline (network setup, thermal ratings, market scheduling, Sobol sampling, GNN surrogate training, SHAP analysis, two-stage adaptive OPF, and dashboard generation) and the benchmark results are publicly available in the
+<a href="https://github.com/MohamedAbuella/opf-gnn-shap-market-merit-adaptive-control-300bus" target="_blank">GitHub Repository</a>.
+</p>
+
+<p>
+This work is the latest in my research series on explainable AI and graph learning for optimal power flow, which extends from classical sensitivity analysis on the IEEE 30-bus system to Tree-SHAP and GNN-SHAP control selection on the IEEE 118-bus, GB, and IEEE 300-bus systems.
+</p>
+
+<p style="font-size:0.9em; color:#666;">
+Note: For best experience, view this interactive dashboard on a desktop or tablet device.
+</p>
