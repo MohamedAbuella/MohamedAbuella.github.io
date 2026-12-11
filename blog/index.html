@@ -15,7 +15,7 @@ title: Blogs
 
 	<ul class="posts">
 	  {% for post in site.posts %}
-	    <li data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}"><span>{{ post.date | date_to_string }}</span> » {% for tag in post.tags %}<a class="tag" href="/blog/?tag={{ tag | slugify }}" data-tag="{{ tag | slugify }}"><i class="fas fa-tag fa-xs"></i> {{ tag }}</a> {% endfor %}<a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+	    <li data-tags="{% for tag in post.tags %}{{ tag | slugify }} {% endfor %}"><span>{{ post.date | date_to_string }}</span> » <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>{% if post.tags.size > 0 %} <span class="post-tags">{% for tag in post.tags %}<a href="/blog/?tag={{ tag | slugify }}" data-tag="{{ tag | slugify }}">#{{ tag }}</a> {% endfor %}</span>{% endif %}
 		</li>
 	  {% endfor %}
 	</ul>
@@ -26,6 +26,8 @@ title: Blogs
   a.tag:hover { background: #eef3f8; }
   a.tag.active { background: #246; color: #fff; border-color: #246; }
   #tagStatus { font-size: 0.9em; color: #555; }
+  .post-tags a { font-size: 0.75em; color: #888; text-decoration: none; margin-left: 4px; }
+  .post-tags a:hover { color: #246; text-decoration: underline; }
 </style>
 
 <script>
