@@ -2,7 +2,12 @@
 layout: default
 ---
 <h1>{{ page.title }}</h1>
-<p class="meta">{{ page.date | date_to_string }}</p>
+<p class="meta">{{ page.date | date_to_string }}{% if page.tags.size > 0 %} &nbsp;{% for tag in page.tags %}<a class="tag" href="/blog/?tag={{ tag | slugify }}"><i class="fas fa-tag fa-xs"></i> {{ tag }}</a> {% endfor %}{% endif %}</p>
+
+<style>
+  a.tag { display: inline-block; font-size: 0.8em; padding: 0 8px; margin-right: 3px; border: 1px solid #9ab; border-radius: 10px; color: #246; text-decoration: none; white-space: nowrap; line-height: 1.6; }
+  a.tag:hover { background: #eef3f8; }
+</style>
 
 <div class="post">
   {{ content }}
