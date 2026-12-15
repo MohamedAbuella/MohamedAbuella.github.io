@@ -1,41 +1,53 @@
 ---
-title: "Grid Connection Feasibility: A Solar + BESS and Data Centre Power Systems Tutorial"
+title: "Grid Connection Feasibility Tutorial: Solar + BESS and Data Centre Power Systems Studies"
 created_at: 2026-12-15 00:00:00 EST
 author: Mohamed Abuella
 layout: post
-tags: ["Tutorial", "Energy System Modeling",  "Interactive Tool"]
+tags: ["Tutorial", "Energy System Modeling", "Interactive Tool"]
 ---
 
 <p>
-This project presents two open-source <strong>grid connection feasibility screening studies</strong> and an interactive dashboard, built in Python with <strong>pandapower</strong> (AC power flow and IEC 60909 short-circuit analysis) as an open alternative to commercial tools such as DIgSILENT PowerFactory and IPSA. Both studies answer the core question every connection assessment starts with: <em>can this project physically connect to the grid, and on what terms?</em> The first study assesses a generation connection (a <strong>45&nbsp;MW solar + 20&nbsp;MW BESS</strong> project at 33&nbsp;kV). The second assesses a demand connection (a <strong>phased 15 / 30 / 50&nbsp;MW data centre</strong>) across three connection options. All network data is illustrative, using a fictional 132/33&nbsp;kV primary substation.
+This project presents three open-source <strong>grid connection feasibility studies</strong> and an interactive dashboard, built in Python with <strong>pandapower</strong> (AC power flow and IEC 60909 short-circuit analysis) and a pure-Python RK4 time-domain solver as an open alternative to commercial tools such as DIgSILENT PowerFactory and IPSA. Together, the studies walk through the complete technical workflow of a connection assessment: <em>can a project connect statically, how much capacity is firm, and can it ride through grid faults without instability or demand dropout?</em>
 </p>
 
-<h2>What the Two Studies Cover</h2>
-
 <ul>
-  <li><strong>Steady-state power flow:</strong> voltage rise and drop with tap-changer voltage control, thermal loading and reactive-power modes.</li>
-  <li><strong>N-1 contingency:</strong> every circuit and transformer outaged in turn.</li>
-  <li><strong>Firm vs non-firm capacity:</strong> the maximum export or demand that stays secure after an outage, found by bisection.</li>
-  <li><strong>Fault level:</strong> IEC 60909 maximum case, before and after connection, compared with switchgear ratings.</li>
-  <li><strong>Data centre extras:</strong> phased capacity, voltage step when switching a load block, and sensitivity to growth in existing demand.</li>
+  <li><strong>Study 1 (Generation – Static):</strong> a <strong>45&nbsp;MW solar + 20&nbsp;MW BESS</strong> project connecting at 33&nbsp;kV.</li>
+  <li><strong>Study 2 (Demand – Static):</strong> a <strong>phased 15 / 30 / 50&nbsp;MW data centre</strong> across three connection options.</li>
+  <li><strong>Study 3 (Demand – Dynamic &amp; Grid Code):</strong> a dynamic extension of Study 2 (50&nbsp;MW Phase 3) testing grid strength (SCR/ESCR), Fault Ride-Through (FRT), cooling-motor FIDVR, and Active Power Recovery.</li>
 </ul>
 
 <p>
-In the data centre study, <strong>Option A</strong> connects at 33&nbsp;kV from the existing primary, <strong>Option B</strong> builds a new dedicated 132&nbsp;kV connection, and <strong>Option C</strong> is Option A plus 20&nbsp;MW of on-site flexibility (batteries or backup generation) used only during an outage.
+All network data is illustrative, using a fictional 132/33&nbsp;kV primary substation.
+</p>
+
+<h2>What the Three Studies Cover</h2>
+
+<ul>
+  <li><strong>Steady-state power flow (Study 1):</strong> voltage rise and drop with tap-changer voltage control, thermal loading, and reactive-power modes.</li>
+  <li><strong>N-1 contingency (Studies 1 &amp; 2):</strong> every circuit and transformer outaged in turn.</li>
+  <li><strong>Firm vs non-firm capacity (Studies 1 &amp; 2):</strong> the maximum export or demand that stays secure after an outage, found by bisection.</li>
+  <li><strong>Fault level (Studies 1 &amp; 2):</strong> IEC 60909 maximum case, before and after connection, compared with switchgear ratings.</li>
+  <li><strong>Data centre steady-state extras (Study 2):</strong> phased capacity, voltage step when switching a 10&nbsp;MW load block, and sensitivity to growth in existing demand.</li>
+  <li><strong>Grid strength &amp; EMT screening (Study 3):</strong> minimum fault-level Short-Circuit Ratio (SCR) and Effective SCR (accounting for nearby inverter-based generation from Study 1) to flag when RMS screening must escalate to EMT simulation.</li>
+  <li><strong>Dynamic FRT, FIDVR &amp; Active Power Recovery (Study 3):</strong> 2&nbsp;s time-domain simulation of 140–180&nbsp;ms faults with the 50&nbsp;MW data centre split into 75&nbsp;% IT/UPS load and 25&nbsp;% cooling induction motors.</li>
+</ul>
+
+<p>
+In the data centre studies, <strong>Option A</strong> connects at 33&nbsp;kV from the existing primary, <strong>Option B</strong> builds a new dedicated 132&nbsp;kV connection, and <strong>Option C</strong> pairs Option A with 20&nbsp;MW of on-site flexibility (batteries/STATCOM or backup generation) used during N-1 and fault recovery.
 </p>
 
 <h2>Key Findings</h2>
 
 <ul>
-  <li><strong>Solar + BESS:</strong> voltage, intact thermal loading and fault level all pass, but N-1 limits the <em>firm</em> export to about <strong>27.3&nbsp;MW</strong> of the 45&nbsp;MW requested. The remainder can be offered as a non-firm connection with run-back on circuit outage, or removed by reinforcement.</li>
-  <li><strong>Data centre:</strong> firm demand capacity is about <strong>22&nbsp;MW</strong> on the existing primary (Option A), <strong>41&nbsp;MW</strong> with on-site flexibility (Option C) and <strong>76&nbsp;MW</strong> with a new 132&nbsp;kV connection (Option B). The binding constraint is the loss of one of the two primary transformers at peak demand.</li>
-  <li>Growth in existing demand erodes the headroom on the shared primary almost MW for MW, which is why the phasing and connection option matter as much as the headline MW.</li>
+  <li><strong>Solar + BESS (Study 1):</strong> voltage, intact thermal loading, and fault level all pass, but N-1 limits <em>firm</em> export to about <strong>27.3&nbsp;MW</strong> of the 45&nbsp;MW requested. The remainder can be offered as a non-firm connection with run-back on circuit outage, or removed by reinforcement.</li>
+  <li><strong>Data centre steady-state (Study 2):</strong> firm demand capacity is about <strong>22&nbsp;MW</strong> on the existing primary (Option A), <strong>41&nbsp;MW</strong> with on-site flexibility (Option C), and <strong>76&nbsp;MW</strong> with a new 132&nbsp;kV connection (Option B). Growth in existing demand erodes shared-primary headroom almost MW for MW.</li>
+  <li><strong>Data centre dynamic FRT &amp; FIDVR (Study 3):</strong> under a 140&nbsp;ms fault, a legacy UPS trips below 0.80&nbsp;pu and drops 37.5&nbsp;MW of grid demand (recovering only ~25&nbsp;% active power at +0.5&nbsp;s vs 90&nbsp;% required). Enabling FRT keeps the UPS connected, which exposes Option A to cooling-motor stall (FIDVR) under an 180&nbsp;ms fault + N-1 outage. Both <strong>Option B</strong> (stronger 132&nbsp;kV grid, N-1 ESCR 8.71) and <strong>Option C</strong> (20&nbsp;MVA fast reactive current injection) prevent motor stall and restore active power within grid-code limits, though Option C's lower N-1 ESCR (3.71) warrants EMT verification.</li>
 </ul>
 
 <h2>Interactive Dashboard</h2>
 
 <p>
-You can explore the inputs and outputs of both studies directly via the embedded dashboard below. Use the <strong>Study 1 / Study 2 toggle</strong> in the sidebar to switch studies, and change the screening limits (thermal loading, voltage limits and switching-step limit) to re-screen every pass/fail result live:
+You can explore the inputs, tables, charts, and dynamic time-domain waveforms of all three studies via the embedded dashboard below. Use the <strong>Study 1 / Study 2 / Study 3 toggle</strong> in the sidebar to switch studies, and adjust the screening limits (thermal loading, voltage limits, switching step, SCR threshold, Active Power Recovery %, and recovery voltage) to re-screen results live:
 </p>
 
 <p style="font-size:0.9em; color:#666; text-align:center; margin: 12px 0;">
@@ -60,21 +72,22 @@ You can explore the inputs and outputs of both studies directly via the embedded
   </a>
 </p>
 
-<h2>Code & Resources</h2>
+<h2>Code &amp; Resources</h2>
 <p>
-The full Python study scripts, generated reports, charts, result tables and interactive dashboard source file are open-source:
+The full Python study scripts, generated reports, charts, result tables, and interactive dashboard source file are open-source:
 </p>
 <ul>
   <li><strong>Study 1 Script (Solar + BESS):</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/blob/main/grid_connection_study.py" target="_blank"><code>grid_connection_study.py</code> ↗</a></li>
-  <li><strong>Study 2 Script (Data Centre):</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/blob/main/datacentre_connection_study.py" target="_blank"><code>datacentre_connection_study.py</code> ↗</a></li>
-  <li><strong>Generated Reports & Results:</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/tree/main/Output" target="_blank"><code>Output/</code> folder ↗</a> (draft reports, charts and CSV tables for both studies)</li>
+  <li><strong>Study 2 Script (Data Centre – Static):</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/blob/main/datacentre_connection_study.py" target="_blank"><code>datacentre_connection_study.py</code> ↗</a></li>
+  <li><strong>Study 3 Script (Data Centre – Dynamic &amp; FRT):</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/blob/main/dc_dynamic_frt_study.py" target="_blank"><code>dc_dynamic_frt_study.py</code> ↗</a></li>
+  <li><strong>Generated Reports &amp; Results:</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies/tree/main/Output" target="_blank"><code>Output/</code> folder ↗</a> (draft reports, charts, CSVs, and JSON tables for all three studies)</li>
   <li><strong>GitHub Repository:</strong> <a href="https://github.com/MohamedAbuella/Grid-Connection-Feasibility-Studies" target="_blank">Grid-Connection-Feasibility-Studies ↗</a></li>
 </ul>
 
 <p>
-To reproduce the results, install the dependencies with <code>pip install -r requirements.txt</code> and run each script. Each one creates an <code>Output</code> folder next to itself and writes its report, charts and CSV files there.
+To reproduce the results, install the dependencies with <code>pip install -r requirements.txt</code> and run each script. Each one creates an <code>Output</code> folder next to itself and writes its report, charts, CSVs, and JSON results there.
 </p>
 
 <p style="font-size:0.85em; color:#777;">
-Note: The network data is illustrative and the studies are screening-level (single snapshots, no dynamic, harmonic or protection studies), so the results are not a substitute for a full connection assessment. For the best experience, use a desktop or tablet browser to interact with the dashboard.
+Note: The network data is illustrative and the studies are screening-level (Studies 1–2 use steady-state snapshots and Study 3 uses a lumped RMS dynamic model; no harmonic, flicker, protection-grading, or full EMT simulations are included), so the results are not a substitute for a full connection assessment. For the best experience, use a desktop or tablet browser to interact with the dashboard.
 </p>
