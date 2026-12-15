@@ -13,7 +13,7 @@ This project presents three open-source <strong>grid connection feasibility stud
 <ul>
   <li><strong>Study 1 (Generation – Static):</strong> a <strong>45&nbsp;MW solar + 20&nbsp;MW BESS</strong> project connecting at 33&nbsp;kV.</li>
   <li><strong>Study 2 (Demand – Static):</strong> a <strong>phased 15 / 30 / 50&nbsp;MW data centre</strong> across three connection options.</li>
-  <li><strong>Study 3 (Demand – Dynamic &amp; Grid Code):</strong> a dynamic extension of Study 2 (50&nbsp;MW Phase 3) testing grid strength (SCR/ESCR), Fault Ride-Through (FRT), cooling-motor FIDVR, and Active Power Recovery.</li>
+  <li><strong>Study 3 (Demand – Dynamic Ride-Through Screening):</strong> a dynamic extension of Study 2 (50&nbsp;MW Phase 3) screening grid strength (SCR/ESCR), UPS ride-through, cooling-motor FIDVR and Active Power Recovery, with a sensitivity analysis and model checks.</li>
 </ul>
 
 <p>
@@ -30,6 +30,7 @@ All network data is illustrative, using a fictional 132/33&nbsp;kV primary subst
   <li><strong>Data centre steady-state extras (Study 2):</strong> phased capacity, voltage step when switching a 10&nbsp;MW load block, and sensitivity to growth in existing demand.</li>
   <li><strong>Grid strength &amp; EMT screening (Study 3):</strong> minimum fault-level Short-Circuit Ratio (SCR) and Effective SCR (accounting for nearby inverter-based generation from Study 1) to flag when RMS screening must escalate to EMT simulation.</li>
   <li><strong>Dynamic FRT, FIDVR &amp; Active Power Recovery (Study 3):</strong> 2&nbsp;s time-domain simulation of 140–180&nbsp;ms faults with the 50&nbsp;MW data centre split into 75&nbsp;% IT/UPS load and 25&nbsp;% cooling induction motors.</li>
+  <li><strong>Sensitivity &amp; model checks (Study 3):</strong> the motor-stall result is re-run across motor inertia (0.16 / 0.5 / 1.0&nbsp;s) and retained fault voltage (0.14 / 0.30&nbsp;pu), and the model is cross-checked against hand calculations of impedances, fault levels and motor equilibrium.</li>
 </ul>
 
 <p>
@@ -41,13 +42,13 @@ In the data centre studies, <strong>Option A</strong> connects at 33&nbsp;kV fro
 <ul>
   <li><strong>Solar + BESS (Study 1):</strong> voltage, intact thermal loading, and fault level all pass, but N-1 limits <em>firm</em> export to about <strong>27.3&nbsp;MW</strong> of the 45&nbsp;MW requested. The remainder can be offered as a non-firm connection with run-back on circuit outage, or removed by reinforcement.</li>
   <li><strong>Data centre steady-state (Study 2):</strong> firm demand capacity is about <strong>22&nbsp;MW</strong> on the existing primary (Option A), <strong>41&nbsp;MW</strong> with on-site flexibility (Option C), and <strong>76&nbsp;MW</strong> with a new 132&nbsp;kV connection (Option B). Growth in existing demand erodes shared-primary headroom almost MW for MW.</li>
-  <li><strong>Data centre dynamic FRT &amp; FIDVR (Study 3):</strong> under a 140&nbsp;ms fault, a legacy UPS trips below 0.80&nbsp;pu and drops 37.5&nbsp;MW of grid demand (recovering only ~25&nbsp;% active power at +0.5&nbsp;s vs 90&nbsp;% required). Enabling FRT keeps the UPS connected, which exposes Option A to cooling-motor stall (FIDVR) under an 180&nbsp;ms fault + N-1 outage. Both <strong>Option B</strong> (stronger 132&nbsp;kV grid, N-1 ESCR 8.71) and <strong>Option C</strong> (20&nbsp;MVA fast reactive current injection) prevent motor stall and restore active power within grid-code limits, though Option C's lower N-1 ESCR (3.71) warrants EMT verification.</li>
+  <li><strong>Data centre dynamic ride-through screening (Study 3):</strong> under a 140&nbsp;ms fault, a legacy UPS trips below 0.80&nbsp;pu and drops 37.5&nbsp;MW of grid demand (recovering only ~25&nbsp;% active power at +0.5&nbsp;s against a 90&nbsp;% screening target); an FRT-capable UPS keeps the load connected. With it connected, Option A's cooling motors stall (FIDVR) in the base case of an 180&nbsp;ms fault + N-1 outage, while <strong>Option B</strong> (N-1 ESCR 8.71) and <strong>Option C</strong> (20&nbsp;MVA fast reactive injection) ride through. However, the stall appears in only <strong>1 of 6</strong> sensitivity combinations, so it is a risk flag that depends on motor inertia and fault depth, not a verdict. The minimum ESCR (3.71, Options A and C) is above the 3.0 rule, so the SCR screen is not triggered, but PSCAD verification of the UPS converter controls is still recommended.</li>
 </ul>
 
 <h2>Interactive Dashboard</h2>
 
 <p>
-You can explore the inputs, tables, charts, and dynamic time-domain waveforms of all three studies via the embedded dashboard below. Use the <strong>Study 1 / Study 2 / Study 3 toggle</strong> in the sidebar to switch studies, and adjust the screening limits (thermal loading, voltage limits, switching step, SCR threshold, Active Power Recovery %, and recovery voltage) to re-screen results live:
+You can explore the inputs, tables, charts, and dynamic time-domain waveforms of all three studies via the embedded dashboard below. Use the <strong>Study 1 / Study 2 / Study 3 toggle</strong> in the sidebar to switch studies, and adjust the screening limits (thermal loading, voltage limits, switching step, SCR threshold, Active Power Recovery %, and recovery voltage) to re-screen results live. Study 3 also has a <strong>Sensitivity &amp; Checks</strong> tab showing how the stall result changes with the assumptions:
 </p>
 
 <p style="font-size:0.9em; color:#666; text-align:center; margin: 12px 0;">
@@ -89,5 +90,5 @@ To reproduce the results, install the dependencies with <code>pip install -r req
 </p>
 
 <p style="font-size:0.85em; color:#777;">
-Note: The network data is illustrative and the studies are screening-level (Studies 1–2 use steady-state snapshots and Study 3 uses a lumped RMS dynamic model; no harmonic, flicker, protection-grading, or full EMT simulations are included), so the results are not a substitute for a full connection assessment. For the best experience, use a desktop or tablet browser to interact with the dashboard.
+Note: The network data is illustrative and the studies are screening-level (Studies 1–2 use steady-state snapshots and Study 3 uses a lumped RMS dynamic model with an illustrative ride-through envelope that is not a confirmed requirement for demand; no harmonic, flicker, protection-grading, or full EMT simulations are included), so the results are not a substitute for a full connection assessment. For the best experience, use a desktop or tablet browser to interact with the dashboard.
 </p>
