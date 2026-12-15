@@ -1,0 +1,250 @@
+\documentclass[11pt,letterpaper,sans]{moderncv}
+
+% Geometry
+\usepackage[scale=0.9]{geometry}
+\usepackage{enumitem}
+
+% ModernCV style
+\moderncvstyle{banking}
+
+% Fonts
+\usepackage{lmodern}
+
+\usepackage{fontawesome5}
+
+% Colors
+\usepackage[dvipsnames]{xcolor}
+\definecolor{myred}{RGB}{200,0,0}  % Bright red
+
+% --------------------------
+% Red section headings
+% --------------------------
+\makeatletter
+\renewcommand*{\section}[1]{%
+  \vspace{1.5ex}%
+  {\color{myred}\bfseries\Large #1}\par%
+  \vspace{0.5ex}%
+}
+\makeatother
+
+% --------------------------
+% Personal data
+% --------------------------
+\name{\textcolor{myred}{Mohamed}}{\textcolor{myred}{Abuella}}
+\address{Newcastle}{United Kingdom}
+\phone[mobile]{+44~(745) (955)~6542}
+\email{mhdabuella@gmail.com}
+\homepage{mohamedabuella.github.io}
+\social[linkedin]{mohamed-abuella}
+\social[twitter]{mhdabuella}
+\social[github]{MohamedAbuella}
+\social[GS][scholar.google.com/citations?user=nJbFUkcAAAAJ&hl=en]{Scholar: Mohamed Abuella}
+
+\begin{document}
+
+%--------------------------
+% Make title
+%--------------------------
+\makecvtitle
+\vspace{-2ex}
+
+%--------------------------
+\section{Summary}
+
+Electrical engineer by training, traditionally interested in mathematical and computational analysis, modeling, and optimization, and data analytics for integrated energy systems planning and operations.
+
+As a researcher, I focus on modernizing the electric grid and optimizing the integration of distributed energy resources by applying descriptive, predictive, and prescriptive analytics to improve energy efficiency and support the transition to net-zero infrastructures. My work includes recent applications in graph neural networks for optimal power flow, hydrogen, and maritime shipping, with a broader interest in utilizing Artificial Intelligence to foster sustainability. Seeking to transfer and expand my expertise to bridge the gap between advanced research and real-world application.
+
+\textbf{Keywords:} \textit{Energy systems modeling and analytics, planning and operation, renewable energy and hydrogen integration, optimization and game theory, energy transition policy, net-zero pathways, AI/ML for improving energy forecasting, efficiency, and actionable grid operations.}
+
+
+{\faLink}\, For more details, see my online CV and professional profile in
+\href{https://mohamedabuella.github.io/cv/}{\textcolor{blue}{mohamedabuella.github.io/cv}}.
+
+%--------------------------
+\section{Education}
+\cventry{2014--2018}{Ph.D in Electrical Engineering}{University of North Carolina at Charlotte (UNCC)}{USA}{GPA 4.0}{}
+\cventry{2010--2012}{M.Sc in Electrical and Computer Engineering}{Southern Illinois University at Carbondale (SIUC)}{USA}{GPA 4.0}{}
+\cventry{2002--2008}{DipHE in Instrumentation {82\%}, and B.Tech Electromechanical Engineering}{Higher Polytechnic Institute \& College of Industrial Technology at Misurata}{Libya}{86\%}{}
+
+%--------------------------
+\section{Experience}
+
+\cventry{August 2026--Present}{Energy Systems Modeling \& AI-Driven Grid Optimization}{Independent Researcher}{UK}{}{
+Conducted research across two main projects: \texttt{(1) XAI-GNN-OPF}, developing explainable AI and physics-informed Graph Neural Networks (GNNs) for AC Optimal Power Flow (OPF) with market-merit-preserving control selection to accelerate grid optimization and enhance explainability (see \href{https://mohamedabuella.github.io/blog/2026/12/10/opf-gnn-shap-market-merit-adaptive-control-300bus}{\textcolor{blue}{XAI-GNN-OPF Project}}); and \texttt{(2) PyPSA-Libya}, building an open-source energy system model based on PyPSA-Earth to evaluate renewable integration and sector-coupled decarbonization and hydrogen export pathways in Libya (see \href{https://mohamedabuella.github.io/blog/2026/10/28/pypsa-libya-decarbonization}{\textcolor{blue}{PyPSA-Libya Project}}).
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Explainable AI (XAI), Graph Neural Networks (GNNs), Open-Source Energy System Modeling, PyPSA.}}}
+
+\cventry{May 2024--May 2026}{Northumbria University, Department of Mathematics, Physics and Engineering}{Research Fellow}{UK}{}{
+Delivered research for the EPSRC-funded ``Hydrogen Integration for Accelerated Energy Transitions (HI-ACT)'' project across national and regional scales. Formulated game-theoretic investment frameworks, policy-navigation tools ($\mathrm{CO_2}$ and CfD pricing), and cooperative planning models for hydrogen blending in Great Britain's integrated energy system, alongside evaluating energy efficiency and residential heating decarbonization strategies in the North of Tyne region.
+\newline{}
+See more details in \href{https://mohamedabuella.github.io/blog/2026/05/07/HI_ACT_Project_Hydrogen_Integration_for_Accelerated_Energy_Transition_in_GB}
+{\textcolor{blue}{HI-ACT Project}}.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Integrated Energy Systems, Game Theory, Strategic \& Policy Modeling, Hydrogen Integration, Energy Transition}}}
+
+\cventry{April 2022--April 2024}{Halmstad University}{Researcher}{Sweden}{}{
+Postdoctoral Researcher at the Center for Applied Intelligent Systems Research (CAISR) on the Vinnova-funded iHelm project in collaboration with CetaSol AB. Analyzed high-resolution onboard operational and environmental telemetry from passenger vessels to develop spatio-temporal energy efficiency models, trajectory clustering algorithms, voyage optimization tools, and explainable AI (XAI) analytics for short-sea shipping.
+\newline{}
+For more details in
+\href{https://mohamedabuella.github.io/blog/2024/03/24/iHelm_Project_for_Improving_Energy_Efficiency_in_Short_Sea_Shipping}
+{\textcolor{blue}{iHelm Project}}.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Integrated Industry-Academia Collaboration, Big-Data \& Spatiotemporal Analysis, Explainable AI (XAI), Research Methodologies \& Project Supervision.}}}
+
+\cventry{February 2020--March 2022}{College of Industrial Technology at Misurata}{Lecturer}{Libya}{}{
+Taught Electrical Circuits, Electrical Measurements, Math 101.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Curriculum Revision \& Preparing, Dedication, Listening, ``Try to Modeling the Student's Way of Thinking''.}}}
+
+\cventry{2014--2019}{Energy Production and Infrastructure Center (EPIC) at UNC Charlotte}{Research Assistant}{USA}{}{
+Developed statistical, machine learning, and ensemble models (ANN, SVR, Random Forest) for deterministic and probabilistic solar power forecasting to support grid modernization and renewable integration. Created data-driven post-processing and ramp-rate estimation frameworks to mitigate high-error anomalies during sharp solar ramp events.
+\newline{}
+For more details in
+\href{https://mohamedabuella.github.io/blog/2021/06/30/MSc_PhD_Research_in_Energy_Analytics} {\textcolor{blue}{Graduate Research Portfolio}}.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Energy Analytics, Energy Markets, Renewable Energy \& Supply Chain, Machine Learning.}}}
+
+\cventry{2010--2012}{Department of Electrical and Computer Engineering at SIUC}{M.Sc Research}{USA}{}{
+Formulated heuristic optimization (Particle Swarm Optimization) and sensitivity-based control variable selection methods for economic dispatch and optimal power flow (OPF) in electric power networks with high wind power penetration.
+\newline{}
+For more details in
+\href{https://mohamedabuella.github.io/blog/2021/06/30/MSc_PhD_Research_in_Energy_Analytics} {\textcolor{blue}{Graduate Research Portfolio}}.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Power Systems Analysis, Operation and Planning, Systems Optimization, Smart Grid.}}}
+
+\cventry{2008--2009}{College of Industrial Technology at Misurata}{Teaching Assistant and Lab Instructor}{Libya}{}{
+Taught Mathematics, Power Systems Analysis, and PLC.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Teaching, Tutorials, Lab Modeling \& Simulations.}}}
+
+\cventry{2000--2008}{Residential Electrical Wiring and Water \& Wastewater Company}{Electrical Technician}{Libya}{}{
+Wiring and maintain electrical control equipment.
+\newline{}
+\cvlistitem{Acquired Expertise: \emph{Electrical Wiring \& Installations, Maintenance \& Operation.}}}
+
+%--------------------------
+\section{Recognitions}
+\cvitemwithcomment{Best Paper Award (Third Prize)}{RPG 2025 -- 14th Int. Conf. on Renewable Power Generation, Shanghai, China}{2025}
+\cvitemwithcomment{Outstanding Reviewer}{IEEE Transactions on Sustainable Energy}{2017}
+\cvitemwithcomment{Third Prize for Student Papers}{The 47th North American Power Symposium}{2015}
+\cvitemwithcomment{The Institute Prize for team of Energy Analytics Lab at UNCC}{Global Energy Forecasting Competition}{2014}
+\cvitemwithcomment{The 1st Place}{Department of Electromechanical Engineering at College of Industrial Technology}{2008}
+
+%--------------------------
+\section{Publications}
+Authored numerous peer-reviewed publications (all as a leading author). For a complete list of works, please see my Google Scholar profile:
+\href{https://scholar.google.com/citations?user=nJbFUkcAAAAJ&hl=en}{\underline{\textcolor[rgb]{0.00,0.07,1.00}{Mohamed Abuella}}} (accumulating around 800 citations, h-index: 10) and my \href{https://orcid.org/0000-0001-8018-9998}{\underline{\textcolor[rgb]{0.00,0.07,1.00}{ORCID}}.}
+
+%--------------------------
+\subsection*{Journal Articles}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.25em]
+
+\item M. Abuella, A. Allahham, S. L. Walker,
+"A Policy-Navigation Framework for Exploring Hydrogen Integration Pathways in Great Britain Towards Net Zero,"
+\textit{Energy Policy}, vol.~218, Article~115535, Nov.~2026.
+DOI: \href{https://doi.org/10.1016/j.enpol.2026.115535}{\textcolor{blue}{10.1016/j.enpol.2026.115535}}.
+
+\item M. Abuella, A. Allahham, S. L. Walker,
+"Game Theory Approaches to Hydrogen Infrastructure Investment Planning in Great Britain: A Comparative Analysis of Competitive and Cooperative Frameworks,"
+\textit{International Journal of Hydrogen Energy}, vol.~220, p.~154064, 2026.
+DOI: \href{https://doi.org/10.1016/j.ijhydene.2026.154064}{\textcolor{blue}{10.1016/j.ijhydene.2026.154064}}.
+
+\item M. Abuella, A. Allahham, S. L. Walker,
+"A Cooperative Planning Framework for Hydrogen Blending in Great Britain's Integrated Energy System,"
+\textit{Energies}, vol.~19, no.~9, p.~2018, 2026.
+DOI: \href{https://doi.org/10.3390/en19092018}{\textcolor{blue}{10.3390/en19092018}}.
+
+\item M. Abuella, A. Allahham, N. A. Rufa'I, S. L. Walker,
+"Hydrogen-Based Decarbonisation Strategies for Residential Heating: An Energy Efficiency and Conservation Analysis in the North of Tyne Region,"
+\textit{Energies}, vol.~18, no.~23, p.~6237, 2025.
+DOI: \href{https://doi.org/10.3390/en18236237}{\textcolor{blue}{10.3390/en18236237}}.
+
+\item M. Abuella, H. Fanaee, S. Nowaczyk, S. Johansson, E. Faghani,
+"Time-Series Analysis Approach for Improving Energy Efficiency of Fixed-Route Passenger Vessel in Short-Sea Shipping,"
+\textit{Ocean Engineering}, vol.~334, p.~121555, 2025.
+DOI: \href{https://doi.org/10.1016/j.oceaneng.2025.121555}{\textcolor{blue}{10.1016/j.oceaneng.2025.121555}}.
+
+\item M. Abuella, M. Atoui, S. Nowaczyk, S. Johansson, E. Faghani,
+"Spatial Clustering Approach for Vessel Path Identification,"
+\textit{IEEE Access}, vol.~12, pp.~66248--66258, 2024.
+DOI: \href{https://doi.org/10.1109/ACCESS.2024.3399116}{\textcolor{blue}{10.1109/ACCESS.2024.3399116}}.
+
+\item M. Abuella and B. Chowdhury,
+"Forecasting of Solar Power Ramp Events: A Post-Processing Approach,"
+\textit{Renewable Energy}, vol.~133, pp.~1380--1392, 2019.
+DOI: \href{https://doi.org/10.1016/j.renene.2018.09.005}{\textcolor{blue}{10.1016/j.renene.2018.09.005}}.
+
+\item M. Abuella and B. Chowdhury,
+"Improving Combined Solar Power Forecasts Using Estimated Ramp Rates: Data-Driven Post-Processing Approach,"
+\textit{IET Renewable Power Generation}, vol.~12, no.~10, pp.~1127--1135, 2018.
+DOI: \href{https://doi.org/10.1049/iet-rpg.2017.0447}{\textcolor{blue}{10.1049/iet-rpg.2017.0447}}.
+
+\end{enumerate}
+
+%--------------------------
+\subsection*{Working Papers}
+
+\begin{enumerate}[leftmargin=*, itemsep=0.25em]
+
+\item Abuella, M. (2026).
+\textit{Market-Merit-Preserving Control Selection for AC Optimal Power Flow Using Explainable and Physics-Informed Graph Neural Networks}.
+arXiv preprint arXiv:2612.14794.
+\href{https://doi.org/10.48550/arXiv.2612.14794}{\underline{\textcolor[rgb]{0.00,0.07,1.00}{DOI}}}.
+
+\item Abuella, M. (2026).
+\textit{PyPSA-Libya: An Open-Source Energy System Model for National Decarbonization and Hydrogen Export Pathways}.
+arXiv preprint arXiv:2610.38094.
+\href{https://doi.org/10.48550/arXiv.2610.38094}{\underline{\textcolor[rgb]{0.00,0.07,1.00}{DOI}}}.
+
+\end{enumerate}
+
+%--------------------------
+\subsection*{Conference Papers}
+
+1. M. Abuella, A. Allahham, S. L. Walker,
+"Socio-Technical, Electrification, and Hydrogen-Driven Pathways for Residential Heating Decarbonisation in the North of Tyne,"
+in \textit{9th International Conference on Environment Friendly Energies and Applications (EFEA 2025)}, 4--5 December 2025, Newcastle upon Tyne, UK.
+
+2. M. Abuella, A. Allahham, S. L. Walker,
+"A Game-Theoretic Framework for Hydrogen Integration to Accelerate Energy Transitions in Great Britain,"
+in \textit{14th International Conference on Renewable Power Generation (RPG 2025)}, 24--26 October 2025, Shanghai, China.
+
+3. M. Abuella, M. Atoui, S. Nowaczyk, S. Johansson, E. Faghani,
+"Data-Driven Explainable Artificial Intelligence for Energy Efficiency in Short-Sea Shipping,"
+in \textit{ECML PKDD}, 2023.
+
+4. M. Abuella and B. Chowdhury,
+"Adjusting Post-Processing Approach for Very Short-Term Solar PV Power Forecasts,"
+in \textit{2021 IEEE MI-STA}, 2021.
+
+5. M. Abuella and B. Chowdhury,
+"Qualifying Combined Solar Power Forecasts in Ramp Events' Perspective,"
+in \textit{IEEE Power and Energy Society General Meeting}, 2018.
+
+6. M. Abuella and B. Chowdhury,
+"Forecasting Solar Power Ramp Events Using Machine Learning Classification Techniques,"
+in \textit{IEEE PEDG}, 2018.
+
+7. M. Abuella and B. Chowdhury,
+"Hourly Probabilistic Forecasting of Solar Power,"
+in \textit{North American Power Symposium (NAPS)}, 2017.
+
+8. M. Abuella and B. Chowdhury,
+"Random Forest Ensemble of Support Vector Regression Models for Solar Power Forecasting,"
+in \textit{IEEE ISGT}, 2017.
+
+9. M. Abuella and B. Chowdhury,
+"Solar Power Forecasting Using Support Vector Regression,"
+in \textit{ASEM International Annual Conference}, 2016.
+
+10. M. Abuella and B. Chowdhury,
+"Solar Power Forecasting Using Artificial Neural Networks,"
+in \textit{North American Power Symposium (NAPS)}, 2015.
+
+11. M. Abuella and B. Chowdhury,
+"Solar Power Probabilistic Forecasting by Using Multiple Linear Regression Analysis,"
+in \textit{IEEE SoutheastCon}, 2015.
+
+\end{document} 
